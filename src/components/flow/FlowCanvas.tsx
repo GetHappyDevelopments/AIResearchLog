@@ -64,6 +64,10 @@ export function FlowCanvas() {
         }
       }}
       onSelectionChange={({ nodes: selectedNodes, edges: selectedEdges }) => {
+        if (selectedNodes.length === 0 && selectedEdges.length === 0) {
+          return;
+        }
+
         setSelection(
           selectedNodes.map((node) => node.id),
           selectedEdges.map((edge) => edge.id)
